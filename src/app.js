@@ -39,7 +39,8 @@
   let color = cfg.defaultColor;
   let history = [];
   let stroke = null;
-  let scale = 1;
+  let scaleX = 1;
+  let scaleY = 1;
   let erasing = false;
 
   const board = () => data[day] || (data[day] = { s: [], t: [] });
@@ -110,7 +111,7 @@
   }
   const pos = (e) => {
     const r = cv.getBoundingClientRect();
-    return [Math.round((e.clientX - r.left) / scale), Math.round((e.clientY - r.top) / scale)];
+    return [Math.round((e.clientX - r.left) / scaleX), Math.round((e.clientY - r.top) / scaleY)];
   };
   function eraseText([x, y]) {
     for (const el of [...texts.children]) {
@@ -260,15 +261,18 @@
   addEventListener('keydown', (e) => {
     if (e.ctrlKey && e.code === 'KeyZ' && !e.target.isContentEditable) { e.preventDefault(); undo(); }
   });
+  // The board fills the window: only a few pixels of frame/page margin
+  // remain around it. The 1600x900 board coordinate system is unchanged;
+  // it is stretched to the available area so no large empty bands appear
+  // when the window aspect ratio differs from the board's.
   function fit() {
     const rect = $('#wrap').getBoundingClientRect();
-    const availableWidth = Math.max(1, rect.width);
-    const availableHeight = Math.max(1, rect.height);
-    scale = Math.min(availableWidth / cfg.board.width, availableHeight / cfg.board.height);
-    stage.style.transform = `scale(${scale})`;
+    scaleX = Math.max(1, rect.width) / cfg.board.width;
+    scaleY = Math.max(1, rect.height) / cfg.board.height;
+    stage.style.transform = `scale(${scaleX}, ${scaleY})`;
   }
-  const resizeObserver = new ResizeObserver(fit);
-  resizeObserver.observe($('#wrap'));
+  addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe($('#wrap'));
   setMode(cfg.defaultMode);
   render();
   fit();

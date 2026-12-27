@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.3 — 2026-12-27
+
+- Reverted the post-0.2.2 layout edits and deleted that broken 0.2.3
+  release (its assets were still named 0.2.2).
+- The empty space around the board is now very small: page/frame/tray
+  margins are a few pixels and the board fills the window area instead
+  of leaving large empty bands. The window still opens at half the
+  screen, centred and freely resizable, remembering its geometry.
+
 ## 0.2.2 — 2026-12-27
 
 - Clarification: the half-screen change is about the app **window** only.

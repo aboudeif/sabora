@@ -8,9 +8,6 @@ window.SABORA_CONFIG = {
   eraser: { width: 60, textPaddingX: 25, textPaddingY: 20 },
   text: { fontSizePx: 44, minWidthPx: 20, clickOffsetY: 33 },
   dateHeader: { fontSizePx: 58, topPx: 22 },
-  // Board fit: page/frame margins are read from the CSS design tokens
-  // (so small-window token overrides apply); this is the extra slack.
-  fit: { slackPx: 8 },
   defaultColor: '#1c1c1c',
   defaultMode: 'pen',
   // Marker data is separate from code; names come from the locale file.

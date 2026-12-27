@@ -7,12 +7,12 @@ tracking.
 
 ![Sabora board with demo data](docs/images/sabora-demo.png)
 
-*Screenshot with demo data, in the half-screen starting window. The board keeps its original size and layout.*
+*Screenshot with demo data, in the half-screen starting window. The board fills the window with only a few pixels of margin around it.*
 
 ## Download
 
 **Windows (single installer):**
-https://github.com/aboudeif/sabora/releases/download/v0.2.2/Sabora_0.2.2_x64-setup.exe
+https://github.com/aboudeif/sabora/releases/download/v0.2.3/Sabora_0.2.3_x64-setup.exe
 
 Download that one file, run it, and Sabora installs like any desktop app —
 no zip to unpack and no extra files. The same release also carries a
@@ -41,8 +41,9 @@ right-click → Open).
   system fonts).
 - The app window opens at half the screen, centred, never larger than the
   screen, and can be enlarged or maximised like any program window; it
-  remembers the size and position you leave it at. The board itself keeps
-  its original 1600×900 size and layout — only the window starts small.
+  remembers the size and position you leave it at. The board fills the
+  window with only a few pixels of margin around it (its internal
+  1600×900 coordinate system is unchanged).
 
 ## Moving your old boards
 

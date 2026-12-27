@@ -252,7 +252,7 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![export_boards, import_boards])
         .setup(|app| {
-            if let Some(window) = app.get_window(MAIN_WINDOW_LABEL) {
+            if let Some(window) = app.handle().get_window(MAIN_WINDOW_LABEL) {
                 place_window(&window);
             }
             Ok(())

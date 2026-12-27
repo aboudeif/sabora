@@ -12,7 +12,7 @@ tracking.
 ## Download
 
 **Windows (single installer):**
-https://github.com/aboudeif/sabora/releases/download/v0.2.0/Sabora_0.2.0_x64-setup.exe
+https://github.com/aboudeif/sabora/releases/download/v0.2.1/Sabora_0.2.1_x64-setup.exe
 
 Download that one file, run it, and Sabora installs like any desktop app —
 no zip to unpack and no extra files. The same release also carries a
@@ -39,6 +39,9 @@ right-click → Open).
   (**تصدير** / **استيراد** in the tray).
 - Arabic RTL interface; works offline (the optional web font falls back to
   system fonts).
+- Opens like a sticky note — half the screen, centred, never larger than
+  the screen — and remembers the size and position you leave it at, so
+  enlarge or move it once and it reopens that way.
 
 ## Moving your old boards
 

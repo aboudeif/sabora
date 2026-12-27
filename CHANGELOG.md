@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.1 — 2026-12-27
+
+- The window no longer opens larger than the screen. Sabora now opens
+  like a sticky note: half the screen's work area in each dimension,
+  centred, and freely resizable/maximisable from there.
+- The size, position and maximised state you leave the window in are
+  remembered and restored on the next launch, clamped inside the
+  current screen (so a geometry remembered on a bigger or disconnected
+  monitor can never reopen off-screen). Deleting `window-state.txt`
+  from the app config directory resets to the half-screen default.
+- Minimum window size lowered to 480×360 so the board stays usable at
+  sticky-note sizes on smaller/high-DPI screens.
+
 ## 0.2.0 — 2026-12-27
 
 - Real desktop app: Sabora is now a Tauri 2 application with a single

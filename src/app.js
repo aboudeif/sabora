@@ -260,10 +260,18 @@
   addEventListener('keydown', (e) => {
     if (e.ctrlKey && e.code === 'KeyZ' && !e.target.isContentEditable) { e.preventDefault(); undo(); }
   });
+  const cssPx = (name) =>
+    parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
   function fit() {
+    const pagePadding = cssPx('--page-padding');
+    const framePadding = cssPx('--frame-padding');
+    const horizontalMargin = 2 * (pagePadding + framePadding);
+    const verticalMargin =
+      $('#tray').offsetHeight + 2 * pagePadding + cssPx('--page-gap') +
+      2 * framePadding + cfg.fit.slackPx;
     scale = Math.min(
-      (innerWidth - cfg.fit.horizontalMarginPx) / cfg.board.width,
-      (innerHeight - $('#tray').offsetHeight - cfg.fit.verticalMarginPx) / cfg.board.height,
+      (innerWidth - horizontalMargin) / cfg.board.width,
+      (innerHeight - verticalMargin) / cfg.board.height,
     );
     stage.style.transform = `scale(${scale})`;
     $('#wrap').style.width = `${cfg.board.width * scale}px`;

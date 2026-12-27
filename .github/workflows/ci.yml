@@ -70,3 +70,6 @@ jobs:
 
       - name: Check Tauri shell
         run: cargo check --manifest-path src-tauri/Cargo.toml
+
+      - name: Tauri shell unit tests (window geometry)
+        run: cargo test --manifest-path src-tauri/Cargo.toml

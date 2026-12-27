@@ -100,3 +100,19 @@ input[type='date'] { border: 0; border-radius: var(--button-radius); padding: 6p
   padding: 4px 12px; border-radius: 6px; display: none; z-index: 1;
 }
 #msg.ok { background: var(--ok-bg); }
+
+/* Sticky-note sizes (the window opens at half the screen): tighter
+   margins and tray so the board keeps most of a small window. */
+@media (max-width: 760px), (max-height: 480px) {
+  :root {
+    --frame-padding: 8px;
+    --page-gap: 8px;
+    --page-padding: 8px;
+    --tray-gap: 6px;
+    --button-padding: 5px 8px;
+    --ui-font-size: 13px;
+    --marker-width: 52px;
+    --marker-height: 20px;
+  }
+  #tray { padding: 6px 10px; }
+}

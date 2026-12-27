@@ -5,7 +5,9 @@ hand or keyboard with red, blue and black markers, erase, undo, and jump
 between days. Everything stays on your device — no account, no uploads, no
 tracking.
 
-> Screenshot: coming soon.
+![Sabora board with demo data](docs/images/sabora-demo.png)
+
+*Screenshot with demo data.*
 
 ## Features
 

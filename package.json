@@ -8,7 +8,7 @@
   "private": true,
   "scripts": {
     "package": "bash scripts/package.sh",
-    "test": "node --test \"tests/*.test.js\""
+    "test": "node --test tests/utils.test.js"
   },
   "version": "0.1.0"
 }

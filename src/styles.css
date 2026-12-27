@@ -12,12 +12,12 @@
   --screw-offset: 4px;
   --page-gap: 18px;
   --page-padding: 16px;
-  --tray-gap: 10px;
+  --tray-gap: 8px;
   --tray-radius: 12px;
   --button-radius: 8px;
-  --button-padding: 8px 14px;
+  --button-padding: 8px 11px;
   --ui-font-size: 15px;
-  --marker-width: 84px;
+  --marker-width: 72px;
   --marker-height: 26px;
   --marker-tip-width: 14px;
   --sep-width: 2px;
@@ -26,6 +26,7 @@
   --focus-ring: #0a7;
   --active-bg: #2f4a44;
   --error-bg: #a22;
+  --ok-bg: #2f6b4f;
   --font-stack: 'Playpen Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -96,5 +97,6 @@ button.on { background: var(--active-bg); color: #fff; transform: translateY(2px
 input[type='date'] { border: 0; border-radius: var(--button-radius); padding: 6px 8px; }
 #msg {
   position: fixed; top: 6px; color: #fff; background: var(--error-bg);
-  padding: 4px 12px; border-radius: 6px; display: none;
+  padding: 4px 12px; border-radius: 6px; display: none; z-index: 1;
 }
+#msg.ok { background: var(--ok-bg); }

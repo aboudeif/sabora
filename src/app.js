@@ -3,7 +3,8 @@
 (function () {
   const cfg = window.SABORA_CONFIG;
   const strings = window.SABORA_STRINGS;
-  const { isoDate, toArabicDigits, shiftDay } = window.SABORA_UTILS;
+  const { isoDate, toArabicDigits, shiftDay, serializeBoards, parseBoardsImport, mergeBoards } =
+    window.SABORA_UTILS;
   const $ = (s) => document.querySelector(s);
   const all = (s) => document.querySelectorAll(s);
 
@@ -14,13 +15,14 @@
   document.head.append(font);
 
   document.title = strings.title;
-  $('#msg').textContent = strings.saveError;
   $('#undo').textContent = strings.undo;
   $('#clear').textContent = strings.clear;
   $('#prev').textContent = strings.previousDay;
   $('#next').textContent = strings.nextDay;
   $('#today').textContent = strings.today;
   $('#pick').setAttribute('aria-label', strings.pickDay);
+  $('#export').textContent = strings.exportBoards;
+  $('#import').textContent = strings.importBoards;
   all('[data-mode]').forEach((b) => { b.textContent = strings.modes[b.dataset.mode]; });
 
   const stage = $('#stage');
@@ -41,12 +43,26 @@
   let erasing = false;
 
   const board = () => data[day] || (data[day] = { s: [], t: [] });
+
+  let statusTimer = null;
+  function showStatus(text, ok) {
+    const msg = $('#msg');
+    msg.textContent = text;
+    msg.classList.toggle('ok', Boolean(ok));
+    msg.style.display = 'block';
+    clearTimeout(statusTimer);
+    if (ok) {
+      statusTimer = setTimeout(() => { msg.style.display = 'none'; }, cfg.transfer.statusMessageMs);
+    }
+  }
   function save() {
     try {
       localStorage.setItem(cfg.storageKey, JSON.stringify(data));
       $('#msg').style.display = 'none';
+      return true;
     } catch (e) {
-      $('#msg').style.display = 'block';
+      showStatus(strings.saveError, false);
+      return false;
     }
   }
   const snap = () => JSON.stringify(board());
@@ -174,6 +190,73 @@
   $('#next').onclick = () => go(shiftDay(day, 1));
   $('#today').onclick = () => go(isoDate(new Date()));
   $('#pick').onchange = (e) => go(e.target.value);
+  // --- Export / import: move boards between the old browser version and
+  // this desktop app (separate storage origins, same sabora-v1 key). ---
+  const transferMeta = {
+    appId: cfg.transfer.appId,
+    formatVersion: cfg.transfer.formatVersion,
+    storageKey: cfg.storageKey,
+  };
+  const tauri = window.__TAURI__; // present only inside the desktop app
+  const fileFilters = [{ name: strings.transferFilterName, extensions: cfg.transfer.extensions }];
+
+  async function exportBoards() {
+    const contents = serializeBoards(data, transferMeta, new Date().toISOString());
+    try {
+      if (tauri) {
+        const path = await tauri.dialog.save({
+          defaultPath: cfg.transfer.fileName, filters: fileFilters,
+        });
+        if (!path) return; // user cancelled
+        await tauri.core.invoke('export_boards', { path, contents });
+      } else {
+        const url = URL.createObjectURL(new Blob([contents], { type: cfg.transfer.mimeType }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = cfg.transfer.fileName;
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+    } catch (e) {
+      showStatus(strings.exportError, false);
+    }
+  }
+
+  function applyImport(text) {
+    try {
+      data = mergeBoards(data, parseBoardsImport(text, transferMeta));
+    } catch (e) {
+      showStatus(strings.importError, false);
+      return;
+    }
+    history = [];
+    render();
+    if (save()) showStatus(strings.importDone, true);
+  }
+
+  async function importBoards() {
+    try {
+      if (tauri) {
+        const path = await tauri.dialog.open({ multiple: false, filters: fileFilters });
+        if (!path) return; // user cancelled
+        applyImport(await tauri.core.invoke('import_boards', { path }));
+      } else {
+        $('#import-file').click();
+      }
+    } catch (e) {
+      showStatus(strings.importError, false);
+    }
+  }
+  $('#export').onclick = exportBoards;
+  $('#import').onclick = importBoards;
+  const importFile = $('#import-file');
+  importFile.accept = cfg.transfer.accept;
+  importFile.onchange = async () => {
+    const file = importFile.files[0];
+    importFile.value = '';
+    if (file) applyImport(await file.text());
+  };
+
   addEventListener('keydown', (e) => {
     if (e.ctrlKey && e.code === 'KeyZ' && !e.target.isContentEditable) { e.preventDefault(); undo(); }
   });

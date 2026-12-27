@@ -17,6 +17,17 @@ window.SABORA_CONFIG = {
     { id: 'blue', color: '#1552c4' },
     { id: 'black', color: '#1c1c1c' },
   ],
+  // Board export/import file (moves boards between the old browser
+  // version and the desktop app; see README "Moving your old boards").
+  transfer: {
+    appId: 'sabora',
+    formatVersion: 1,
+    fileName: 'sabora-boards.json',
+    accept: 'application/json,.json',
+    extensions: ['json'],
+    mimeType: 'application/json',
+    statusMessageMs: 4000,
+  },
   fontStylesheet:
     'https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@400;700&display=swap',
 };

@@ -10,4 +10,10 @@ window.SABORA_STRINGS = {
   nextDay: 'اليوم التالي',
   today: 'النهارده',
   pickDay: 'اختار يوم',
+  exportBoards: 'تصدير',
+  importBoards: 'استيراد',
+  importDone: 'تم استيراد السابورات بنجاح.',
+  importError: 'تعذّر الاستيراد. الملف ده مش ملف سابورات صالح.',
+  exportError: 'تعذّر تصدير السابورات.',
+  transferFilterName: 'ملفات سابورات',
 };

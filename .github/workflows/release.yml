@@ -1,24 +1,94 @@
 name: Release
+
 on:
   push:
-    tags: ['v*']
+    tags:
+      - "v*"
+  workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   release:
-    runs-on: ubuntu-latest
+    name: Build (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: "--target aarch64-apple-darwin"
+          - platform: macos-latest
+            args: "--target x86_64-apple-darwin"
+          - platform: ubuntu-22.04
+            args: ""
+          - platform: windows-latest
+            args: ""
+    runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install Node
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm test
-      - name: Package desktop bundle
-        run: bash scripts/package.sh "${GITHUB_REF_NAME#v}"
-      - name: Publish GitHub release
+          cache: npm
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build and upload release assets
+        uses: tauri-apps/tauri-action@v0
         env:
-          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "Sabora ${{ github.ref_name }}"
+          releaseBody: |
+            Sabora ${{ github.ref_name }} — a free, open-source (Apache-2.0) daily Arabic whiteboard desktop app. One board per day: write by hand or keyboard with red, blue and black markers, erase, undo, and jump between days. Everything stays on your device — no account, no uploads, no tracking.
+
+            **Download (Windows):** `Sabora_0.2.0_x64-setup.exe` below — a single installer, no zip and no extra files. macOS disk images (.dmg, Apple Silicon and Intel), an MSI, and Linux packages (.deb/.rpm/.AppImage) are attached too, with a `SHA256SUMS` file.
+
+            **Moving your old boards:** boards from the old browser version live in that browser's storage, and the desktop app has its own storage (same `sabora-v1` key). Open the current source `index.html` in the same browser you used before — your old boards appear (shared local-file storage, same key) — click **تصدير** (Export) to save `sabora-boards.json`, then **استيراد** (Import) in the desktop app. Details and a fallback are in the README. Imported days replace the same day; other days are kept.
+
+            **Known limits**
+            - The GUI has not yet been tested on real Windows/macOS/Linux devices by the author; please report issues.
+            - Binaries are unsigned, so Windows SmartScreen and macOS Gatekeeper will warn on first launch (Windows: "More info" -> "Run anyway"; macOS: right-click -> Open).
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}
+
+  checksums:
+    name: SHA256SUMS
+    needs: release
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download release assets and upload checksums
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* \
-            --title "Sabora $GITHUB_REF_NAME" \
-            --notes "Desktop bundle: unzip, then run start.bat on Windows (Microsoft Edge app mode) or start.sh on Linux/macOS. Your boards stay on your device."
+          mkdir assets && cd assets
+          gh release download "${{ github.ref_name }}" --repo "${{ github.repository }}"
+          sha256sum * > SHA256SUMS
+          gh release upload "${{ github.ref_name }}" SHA256SUMS --repo "${{ github.repository }}" --clobber

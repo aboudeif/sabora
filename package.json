@@ -1,0 +1,14 @@
+{
+  "description": "Sabora — a daily Arabic whiteboard desktop app. Local-first, no account, no uploads.",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "Apache-2.0",
+  "name": "sabora",
+  "private": true,
+  "scripts": {
+    "package": "bash scripts/package.sh",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "version": "0.1.0"
+}

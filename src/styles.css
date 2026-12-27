@@ -1,0 +1,100 @@
+/* Design tokens: every size/colour below is named once here. */
+:root {
+  --board-width: 1600px;
+  --board-height: 900px;
+  --text-font-size: 44px;
+  --text-min-width: 20px;
+  --date-font-size: 58px;
+  --date-top: 22px;
+  --frame-padding: 16px;
+  --frame-radius: 14px;
+  --screw-size: 9px;
+  --screw-offset: 4px;
+  --page-gap: 18px;
+  --page-padding: 16px;
+  --tray-gap: 10px;
+  --tray-radius: 12px;
+  --button-radius: 8px;
+  --button-padding: 8px 14px;
+  --ui-font-size: 15px;
+  --marker-width: 84px;
+  --marker-height: 26px;
+  --marker-tip-width: 14px;
+  --sep-width: 2px;
+  --sep-height: 28px;
+  --ink: #1c1c1c;
+  --focus-ring: #0a7;
+  --active-bg: #2f4a44;
+  --error-bg: #a22;
+  --font-stack: 'Playpen Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--page-gap); padding: var(--page-padding);
+  font-family: var(--font-stack); user-select: none;
+  background: radial-gradient(ellipse at 50% 0, #a9bcb6, #6d847e);
+}
+#frame {
+  position: relative; padding: var(--frame-padding); border-radius: var(--frame-radius);
+  background: linear-gradient(145deg, #f4f5f6, #9ea4aa 30%, #e3e6e8 55%, #888e95);
+  box-shadow: 0 26px 50px #0007, inset 0 0 0 1px #fff9;
+}
+.screw {
+  position: absolute; width: var(--screw-size); height: var(--screw-size); border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #666);
+}
+.screw-tl { top: var(--screw-offset); left: var(--screw-offset); }
+.screw-tr { top: var(--screw-offset); right: var(--screw-offset); }
+.screw-bl { bottom: var(--screw-offset); left: var(--screw-offset); }
+.screw-br { bottom: var(--screw-offset); right: var(--screw-offset); }
+#wrap { position: relative; overflow: hidden; border-radius: 3px; box-shadow: inset 0 0 0 1px #0003, 0 0 0 2px #0002; }
+#stage {
+  position: absolute; top: 0; left: 0; width: var(--board-width); height: var(--board-height);
+  transform-origin: 0 0; direction: ltr;
+  background: linear-gradient(115deg, #fff 0 35%, #f1f4f6 48%, #fff 60%, #f7f9fa);
+}
+canvas, #texts { position: absolute; inset: 0; }
+canvas { touch-action: none; }
+#texts { pointer-events: none; }
+.t {
+  position: absolute; font-size: var(--text-font-size); line-height: 1.5; white-space: pre;
+  min-width: var(--text-min-width); outline: 0; user-select: text;
+}
+#stage.type .t { pointer-events: auto; cursor: text; }
+.t:focus { background: #0000000a; border-radius: 6px; }
+#date {
+  position: absolute; top: var(--date-top); left: 50%; transform: translateX(-50%);
+  font-size: var(--date-font-size); font-weight: 700; color: var(--ink); direction: ltr;
+  border-bottom: 4px solid var(--ink); padding: 0 24px; pointer-events: none; white-space: nowrap;
+}
+#tray {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: var(--tray-gap); padding: 10px 18px; border-radius: var(--tray-radius);
+  background: linear-gradient(#e9ebed, #aab0b6); box-shadow: 0 10px 20px #0005, inset 0 1px #fff;
+}
+#markers { display: contents; }
+button, input { font: inherit; font-size: var(--ui-font-size); }
+button {
+  border: 0; border-radius: var(--button-radius); padding: var(--button-padding);
+  cursor: pointer; background: #fff; color: #222; box-shadow: 0 2px 3px #0004;
+}
+button:focus-visible { outline: 3px solid var(--focus-ring); }
+button.on { background: var(--active-bg); color: #fff; transform: translateY(2px); box-shadow: none; }
+.marker {
+  width: var(--marker-width); height: var(--marker-height); padding: 0; border-radius: 6px;
+  position: relative; margin-left: var(--marker-tip-width); background: var(--c);
+}
+.marker::after {
+  content: ''; position: absolute; left: calc(-1 * var(--marker-tip-width)); top: 5px;
+  width: var(--marker-tip-width); height: 16px; background: #333; border-radius: 4px 0 0 4px;
+}
+.marker::before { content: ''; position: absolute; inset: 0 26px 0 20px; background: #fff; }
+.marker.on { background: var(--c); transform: translateY(-6px); box-shadow: 0 8px 8px #0005; }
+.sep { width: var(--sep-width); height: var(--sep-height); background: #0002; }
+input[type='date'] { border: 0; border-radius: var(--button-radius); padding: 6px 8px; }
+#msg {
+  position: fixed; top: 6px; color: #fff; background: var(--error-bg);
+  padding: 4px 12px; border-radius: 6px; display: none;
+}

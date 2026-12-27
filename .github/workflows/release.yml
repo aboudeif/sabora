@@ -66,9 +66,9 @@ jobs:
           releaseBody: |
             Sabora ${{ github.ref_name }} — a free, open-source (Apache-2.0) daily Arabic whiteboard desktop app. One board per day: write by hand or keyboard with red, blue and black markers, erase, undo, and jump between days. Everything stays on your device — no account, no uploads, no tracking.
 
-            **Download (Windows):** `Sabora_0.2.1_x64-setup.exe` below — a single installer, no zip and no extra files. macOS disk images (.dmg, Apple Silicon and Intel), an MSI, and Linux packages (.deb/.rpm/.AppImage) are attached too, with a `SHA256SUMS` file.
+            **Download (Windows):** `Sabora_0.2.2_x64-setup.exe` below — a single installer, no zip and no extra files. macOS disk images (.dmg, Apple Silicon and Intel), an MSI, and Linux packages (.deb/.rpm/.AppImage) are attached too, with a `SHA256SUMS` file.
 
-            **New in 0.2.1:** the window opens at half the screen, centred (sticky-note style) instead of larger than the screen, and remembers the size and position you leave it at.
+            **New in 0.2.2:** clarification of the half-screen change — only the app window starts at half the screen (centred, resizable/maximisable like any program, remembering your size and position); the board itself is back to its original size and layout, with the original frame and tray, not compressed to fit the small window.
 
             **Moving your old boards:** boards from the old browser version live in that browser's storage, and the desktop app has its own storage (same `sabora-v1` key). Open the current source `index.html` in the same browser you used before — your old boards appear (shared local-file storage, same key) — click **تصدير** (Export) to save `sabora-boards.json`, then **استيراد** (Import) in the desktop app. Details and a fallback are in the README. Imported days replace the same day; other days are kept.
 

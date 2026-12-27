@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2 — 2026-12-27
+
+- Clarification: the half-screen change is about the app **window** only.
+  The board keeps its original 1600×900 size and layout, and the frame,
+  tray, markers and buttons are back to their original sizes — the
+  small-window compression added in 0.2.1 is removed.
+- The window still opens at half the screen's work area, centred, freely
+  resizable/maximisable like any program window, and remembers the size
+  and position you leave it at.
+
 ## 0.2.1 — 2026-12-27
 
 - The window no longer opens larger than the screen. Sabora now opens

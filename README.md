@@ -7,12 +7,12 @@ tracking.
 
 ![Sabora board with demo data](docs/images/sabora-demo.png)
 
-*Screenshot with demo data.*
+*Screenshot with demo data, in the half-screen starting window. The board keeps its original size and layout.*
 
 ## Download
 
 **Windows (single installer):**
-https://github.com/aboudeif/sabora/releases/download/v0.2.1/Sabora_0.2.1_x64-setup.exe
+https://github.com/aboudeif/sabora/releases/download/v0.2.2/Sabora_0.2.2_x64-setup.exe
 
 Download that one file, run it, and Sabora installs like any desktop app —
 no zip to unpack and no extra files. The same release also carries a
@@ -39,9 +39,10 @@ right-click → Open).
   (**تصدير** / **استيراد** in the tray).
 - Arabic RTL interface; works offline (the optional web font falls back to
   system fonts).
-- Opens like a sticky note — half the screen, centred, never larger than
-  the screen — and remembers the size and position you leave it at, so
-  enlarge or move it once and it reopens that way.
+- The app window opens at half the screen, centred, never larger than the
+  screen, and can be enlarged or maximised like any program window; it
+  remembers the size and position you leave it at. The board itself keeps
+  its original 1600×900 size and layout — only the window starts small.
 
 ## Moving your old boards
 

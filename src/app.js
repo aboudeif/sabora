@@ -260,24 +260,15 @@
   addEventListener('keydown', (e) => {
     if (e.ctrlKey && e.code === 'KeyZ' && !e.target.isContentEditable) { e.preventDefault(); undo(); }
   });
-  const cssPx = (name) =>
-    parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
   function fit() {
-    const pagePadding = cssPx('--page-padding');
-    const framePadding = cssPx('--frame-padding');
-    const horizontalMargin = 2 * (pagePadding + framePadding);
-    const verticalMargin =
-      $('#tray').offsetHeight + 2 * pagePadding + cssPx('--page-gap') +
-      2 * framePadding + cfg.fit.slackPx;
-    scale = Math.min(
-      (innerWidth - horizontalMargin) / cfg.board.width,
-      (innerHeight - verticalMargin) / cfg.board.height,
-    );
+    const rect = $('#wrap').getBoundingClientRect();
+    const availableWidth = Math.max(1, rect.width);
+    const availableHeight = Math.max(1, rect.height);
+    scale = Math.min(availableWidth / cfg.board.width, availableHeight / cfg.board.height);
     stage.style.transform = `scale(${scale})`;
-    $('#wrap').style.width = `${cfg.board.width * scale}px`;
-    $('#wrap').style.height = `${cfg.board.height * scale}px`;
   }
-  addEventListener('resize', fit);
+  const resizeObserver = new ResizeObserver(fit);
+  resizeObserver.observe($('#wrap'));
   setMode(cfg.defaultMode);
   render();
   fit();
